@@ -1,0 +1,322 @@
+/* Container for the entire page to center the card and add the background pattern */
+.pageContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-very-pale-blue);
+  background-image: url('/images/bg-pattern.svg');
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+/* Main Pricing Card Container */
+.container {
+  background-color: var(--color-white);
+  border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem 1.5rem; /* Adjusted for better mobile padding */
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  width: 90%;
+}
+
+/* Background Circles Pattern */
+.container::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 145px;
+  height: 145px;
+  background-image: url('/images/pattern-circles.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+
+/* Header Text */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  color: var(--color-card-text);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--color-card-text);
+  font-size: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+/* Pricing Section */
+.pricingHeader {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+}
+
+.pageviews {
+  color: var(--color-grayish-blue);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.priceDisplay {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-dark-desaturated-blue);
+  margin-top: 0.5rem;
+}
+
+.priceDisplay span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-grayish-blue);
+}
+
+/* Custom Slider Styles */
+.sliderContainer { 
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.priceSlider {
+  -webkit-appearance:none;
+  width: 100%;
+  height: 8px;
+  background: hsl(224, 65%, 95%);
+  border-radius: 5px;
+  outline: none;
+}
+
+.priceSlider::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  height: 8px;
+  background: linear-gradient(
+    to right, 
+    hsl(174, 77%, 80%) 0%,
+    hsl(174, 77%, 80%) var(--progress), 
+    hsl(224, 65%, 95%) var(--progress), 
+    hsl(224, 65%, 95%) 100%
+  );
+  border-radius: 5px;
+}
+
+.priceSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 40px;
+  width: 40px;
+  background-color: hsl(174, 86%, 45%);
+  background-image: url('/images/icon-slider.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 10px 25px 5px hsl(174, 77%, 80%);
+  transition: background-color 0.3s;
+  margin-top: -16px;
+}
+
+.priceSlider::-webkit-slider-thumb:hover {
+  background-color: hsl(174, 86%, 50%);
+}
+
+/* Toggle Styles */
+.toggleContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+  font-size: 0.8rem;
+  color: var(--color-grayish-blue);
+  gap: 1rem; 
+}
+
+.toggleContainer span:first-child {
+ 
+}
+
+.toggleContainer span:last-child {
+  display: flex; 
+  align-items: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sliderRound {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: hsl(223, 50%, 87%);
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.sliderRound:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: hsl(0, 0%, 100%);
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .sliderRound {
+  background-color: hsl(174, 86%, 45%);
+}
+
+input:checked + .sliderRound:before {
+  transform: translateX(24px);
+}
+
+/* Discount Label Style */
+.discountLabel {
+  background-color: var(--color-light-grayish-red);
+  color: var(--color-light-red);
+  padding: 0.2rem 0.5rem;
+  border-radius: 50px;
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* Features and Button */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid var(--color-light-grayish-blue-empty-slider-bar);
+  padding-top: 2rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.featureList {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-grayish-blue);
+  text-align: left;
+}
+
+.featureList li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.featureList img {
+  margin-right: 0.5rem;
+}
+
+.ctaButton {
+  background-color: var(--color-dark-desaturated-blue);
+  color: var(--color-pale-blue);
+  border: none;
+  border-radius: 50px;
+  padding: 0.75rem 3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  margin-top: 1.5rem;
+}
+
+.ctaButton:hover {
+  background-color: var(--color-grayish-blue);
+}
+/* Dark Mode Toggle - Mobile First */
+.darkModeToggle {
+  position: static; 
+  margin-top: 1rem;
+  
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-grayish-blue);
+  color: var(--color-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.darkModeToggle:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive Styles for Desktop */
+@media (min-width: 768px) {
+  /* ... other desktop styles ... */
+
+  .darkModeToggle {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    margin-top: 0;
+  }
+}
+
+/* Responsive Styles */
+@media (min-width: 768px) {
+  .container {
+    padding: 3.5rem 3rem;
+  }
+  
+  .pricingHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .priceDisplay {
+    order: 3;
+  }
+
+  .pageviews {
+    order: 1;
+  }
+
+  .sliderContainer {
+    order: 2;
+    width: 60%;
+  }
+
+  .footer {
+    flex-direction: row; 
+    justify-content: space-between;
+  }
+}

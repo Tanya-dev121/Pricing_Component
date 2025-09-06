@@ -1,0 +1,47 @@
+
+:root {
+  /* ### Primary */
+  --color-soft-cyan: hsl(174, 77%, 80%);
+  --color-strong-cyan: hsl(174, 86%, 45%);
+  --color-light-red: hsl(15, 100%, 70%);
+  --color-light-grayish-red: hsl(14, 92%, 95%);
+  --color-pale-blue: hsl(226, 100%, 87%);
+
+  /* ### Neutral */
+  --color-white: hsl(0, 0%, 100%);
+  --color-very-pale-blue: hsl(230, 100%, 99%);
+  --color-very-light-grayish-blue: hsl(226, 100%, 96%);
+  --color-light-grayish-blue-empty-slider-bar: hsl(224, 65%, 95%);
+  --color-light-grayish-blue-toggle: hsl(223, 50%, 87%);
+  --color-grayish-blue: hsl(225, 20%, 60%);
+  --color-dark-desaturated-blue: hsl(227, 35%, 25%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--color-very-pale-blue);
+  color: var(--color-dark-desaturated-blue);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode Colors */
+[data-theme='dark'] {
+  /* --- BACKGROUND COLORS --- */
+  --color-very-pale-blue: hsl(228, 100%, 15%);
+  --color-white: hsl(227, 35%, 20%);
+  --color-light-grayish-blue-empty-slider-bar: hsl(224, 65%, 25%);
+  --color-light-grayish-blue-toggle: hsl(223, 50%, 30%);
+  --color-light-grayish-red: hsl(14, 92%, 25%);
+
+  /* --- TEXT & HEADING COLORS --- */
+  --color-dark-desaturated-blue: hsl(0, 0%, 100%);
+  --color-grayish-blue: hsl(225, 20%, 75%);
+  --color-light-red: hsl(15, 100%, 80%);
+  --color-pale-blue: hsl(226, 100%, 10%);
+  --color-card-text: hsl(0, 0%, 0%);
+
+  /* --- BUTTON & ACCENT COLORS --- */
+  --color-strong-cyan: hsl(174, 86%, 65%); /* Brighter in dark mode */
+  --color-soft-cyan: hsl(174, 77%, 75%); /* Brighter in dark mode */
+}
